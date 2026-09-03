@@ -1,0 +1,32 @@
+type User @table {
+  name: String!
+  email: String!
+}
+
+type Question @table {
+  questionText: String!
+  chapter: String!
+  questionType: String!
+}
+
+type Answer @table {
+  answerText: String!
+  isCorrect: Boolean!
+  question: Question!
+}
+
+type Progress @table(key: ["user", "question"]) {
+  user: User!
+  question: Question!
+  repetitionCount: Int!
+  easinessFactor: Float!
+  interval: Int!
+  lastReview: Timestamp
+  nextReview: Timestamp
+}
+
+type Session @table {
+  user: User!
+  timestamp: Timestamp!
+  completedCount: Int!
+}
